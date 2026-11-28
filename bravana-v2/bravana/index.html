@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-black">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bravana — Digital Agency &amp; Tech Studio</title>
+  <meta name="description" content="Bravana crafts custom websites, UI/UX design and digital solutions for ambitious brands." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Fonts: Poppins only -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <!-- Tailwind (CDN build, config inline) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            ink: '#000000',
+            coal: '#0a0a0c',
+            char: '#222222',
+            cyanx: '#22e5ff',
+            tealx: '#14b8a6',
+            flare: '#ff4d2e',
+            ember: '#ff8a3d'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="font-sans bg-ink text-white antialiased selection:bg-cyanx selection:text-black">
+
+  <!-- Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-black flex items-center justify-center">
+    <div class="text-center">
+      <div class="overflow-hidden"><div id="pre-word" class="text-4xl md:text-6xl font-light tracking-tight">bravana<span class="text-cyanx">.</span></div></div>
+      <div class="mt-6 w-48 h-px bg-white/10 mx-auto overflow-hidden"><div id="pre-bar" class="h-full w-full bg-gradient-to-r from-cyanx to-flare origin-left scale-x-0"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+
+  <!-- Ambient mouse-reactive glow -->
+  <div id="mouse-glow" class="pointer-events-none fixed top-0 left-0 w-[520px] h-[520px] -z-0 rounded-full opacity-40 blur-3xl" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-transform duration-500">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between">
+      <a href="#hero" class="text-2xl font-medium tracking-tight" data-magnetic data-cursor="hover">bravana<span class="text-cyanx">.</span></a>
+
+      <nav class="hidden md:flex items-center gap-1 glass rounded-full px-2 py-1.5 text-sm">
+        <a href="#work" class="nav-link" data-magnetic data-cursor="hover">Work</a>
+        <a href="#help" class="nav-link" data-magnetic data-cursor="hover">Services</a>
+        <a href="#about" class="nav-link" data-magnetic data-cursor="hover">About</a>
+        <a href="#why" class="nav-link" data-magnetic data-cursor="hover">Why us</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex btn-light" data-magnetic data-cursor="hover">
+          Let's talk <i class="ph ph-arrow-up-right"></i>
+        </a>
+        <button id="menu-btn" class="md:hidden glass w-11 h-11 rounded-full flex items-center justify-center" aria-label="Open menu">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-4xl font-light opacity-0 pointer-events-none">
+    <button id="menu-close" class="absolute top-5 right-5 glass w-11 h-11 rounded-full flex items-center justify-center" aria-label="Close menu"><i class="ph ph-x text-xl"></i></button>
+    <a href="#work" class="m-link">Work</a>
+    <a href="#help" class="m-link">Services</a>
+    <a href="#about" class="m-link">About</a>
+    <a href="#why" class="m-link">Why us</a>
+    <a href="#contact" class="m-link text-cyanx">Let's talk</a>
+  </div>
+
+  <main id="smooth" class="relative z-10">
+
+    <!-- 1. HERO -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+      <div class="absolute inset-0 grid-bg" aria-hidden="true"></div>
+      <!-- Floating futuristic elements -->
+      <div class="blob blob-cyan" data-depth="40"></div>
+      <div class="blob blob-flare" data-depth="-30"></div>
+      <div class="hero-ring" data-depth="20" aria-hidden="true"></div>
+      <div class="floating-chip top-[28%] right-[10%] hidden md:flex" data-depth="60"><i class="ph ph-code"></i> Custom builds</div>
+      <div class="floating-chip bottom-[24%] right-[22%] hidden md:flex" data-depth="-50"><i class="ph ph-bezier-curve"></i> UI/UX</div>
+      <div class="floating-chip top-[60%] right-[6%] hidden lg:flex" data-depth="35"><i class="ph ph-lightning"></i> 2× faster</div>
+
+      <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-32 pb-24 w-full">
+        <h1 class="text-[clamp(2.8rem,9vw,8.5rem)] leading-[0.95] font-light tracking-tight">
+          <span class="line"><span class="line-inner">We build the</span></span>
+          <span class="line"><span class="line-inner"><span class="text-grad font-medium">future</span> of</span></span>
+          <span class="line"><span class="line-inner">digital brands.</span></span>
+        </h1>
+
+        <p class="hero-sub mt-8 max-w-xl text-base md:text-lg text-white/60 font-light">
+          Bravana is a design-led tech startup crafting custom websites, UI/UX and digital products that feel immersive, run fast and convert.
+        </p>
+
+        <div class="hero-cta mt-10 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="btn-grad" data-magnetic data-cursor="hover">Start a project <i class="ph ph-arrow-right"></i></a>
+          <a href="#work" class="btn-ghost" data-magnetic data-cursor="hover"><i class="ph ph-play-circle text-xl"></i> View our work</a>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-white/40">
+        Scroll
+        <span class="w-px h-10 bg-gradient-to-b from-white/60 to-transparent scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION -->
+    <section id="intro" class="relative py-32 md:py-48">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-8" data-reveal>( Introduction )</p>
+        <p class="split-words text-3xl md:text-5xl lg:text-6xl font-light leading-[1.2] tracking-tight text-white/90">
+          Bravana exists to turn bold ideas into precise, beautiful and blazing-fast digital experiences — where engineering craft meets uncompromising design.
+        </p>
+        <div class="mt-14 flex items-center gap-6" data-reveal>
+          <a href="#about" class="btn-ghost" data-magnetic data-cursor="hover">Meet the team <i class="ph ph-arrow-down-right"></i></a>
+          <span class="hidden sm:block h-px flex-1 bg-white/10"></span>
+          <span class="hidden sm:block text-sm text-white/40">250+ launches · 14 countries</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CREATIVITY -->
+    <section id="creativity" class="relative py-24 overflow-hidden">
+      <div class="creative-orb" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="marquee-row" data-dir="-1"><span>Creative engineering</span><span class="outline">Design systems</span><span>Motion</span><span class="outline">Immersive web</span></div>
+        <div class="marquee-row" data-dir="1"><span class="outline">Interfaces</span><span>Brand worlds</span><span class="outline">Experiences</span><span>Code as craft</span></div>
+        <div class="marquee-row" data-dir="-1"><span>Pixel perfect</span><span class="outline">Future ready</span><span>Bravana</span><span class="outline">Prototype</span></div>
+      </div>
+      <div class="relative max-w-3xl mx-auto px-5 text-center mt-20" data-reveal>
+        <p class="text-lg md:text-2xl font-light text-white/70">
+          Creativity isn't decoration — it's how we solve problems. Every pixel is engineered, every motion has a purpose.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. WORK -->
+    <section id="work" class="relative py-32 md:py-44">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div>
+            <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-4" data-reveal>( Selected work )</p>
+            <h2 class="section-title" data-reveal>Recent projects</h2>
+          </div>
+          <a href="#contact" class="btn-ghost self-start" data-reveal data-magnetic data-cursor="hover">Start yours <i class="ph ph-arrow-up-right"></i></a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+          <!-- Project cards: art is pure CSS; swap .art for <img> to use real screenshots -->
+          <article class="project md:col-span-7 aspect-[4/3] md:aspect-[16/11]" data-reveal data-cursor="view">
+            <div class="art art-1"></div>
+            <div class="project-meta">
+              <div><p class="tag">Fintech · Web platform</p><h3>Nova Pay</h3></div>
+              <span class="arrow"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+          <article class="project md:col-span-5 aspect-[4/3] md:aspect-auto" data-reveal data-cursor="view">
+            <div class="art art-2"></div>
+            <div class="project-meta">
+              <div><p class="tag">Logistics · Dashboard UI</p><h3>Orbit Freight</h3></div>
+              <span class="arrow"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+          <article class="project md:col-span-5 aspect-[4/3]" data-reveal data-cursor="view">
+            <div class="art art-3"></div>
+            <div class="project-meta">
+              <div><p class="tag">HealthTech · Mobile app</p><h3>Pulse Care</h3></div>
+              <span class="arrow"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+          <article class="project md:col-span-7 aspect-[4/3] md:aspect-[16/11]" data-reveal data-cursor="view">
+            <div class="art art-4"></div>
+            <div class="project-meta">
+              <div><p class="tag">E-commerce · Brand site</p><h3>Aether Studio</h3></div>
+              <span class="arrow"><i class="ph ph-arrow-up-right"></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HELP -->
+    <section id="help" class="relative py-32 md:py-44">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-4" data-reveal>( How we help )</p>
+        <h2 class="section-title max-w-3xl" data-reveal>Everything you need to launch and grow online.</h2>
+
+        <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="help-card" data-reveal>
+            <span class="num">01</span>
+            <i class="ph ph-code ico"></i>
+            <h3>Custom Websites</h3>
+            <p>Hand-built, performant sites and web apps engineered around your goals.</p>
+          </div>
+          <div class="help-card active" data-reveal>
+            <span class="num">02</span>
+            <i class="ph ph-bezier-curve ico"></i>
+            <h3>UI/UX Design</h3>
+            <p>Research-driven interfaces that are intuitive, accessible and unforgettable.</p>
+          </div>
+          <div class="help-card" data-reveal>
+            <span class="num">03</span>
+            <i class="ph ph-devices ico"></i>
+            <h3>Digital Products</h3>
+            <p>From MVP to scale — SaaS platforms, dashboards and mobile experiences.</p>
+          </div>
+          <div class="help-card" data-reveal>
+            <span class="num">04</span>
+            <i class="ph ph-rocket-launch ico"></i>
+            <h3>Growth &amp; Support</h3>
+            <p>Analytics, SEO and continuous iteration to keep you ahead of the curve.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLIENTS -->
+    <section id="clients" class="relative py-24 border-y border-white/5">
+      <p class="text-center text-xs tracking-[0.3em] uppercase text-white/40 mb-12" data-reveal>Trusted by ambitious teams</p>
+      <div class="logo-marquee">
+        <div class="logo-track">
+          <!-- Group duplicated in JS for infinite loop -->
+          <div class="logo-group">
+            <span class="logo"><i class="ph-fill ph-hexagon"></i> Hexora</span>
+            <span class="logo"><i class="ph-fill ph-planet"></i> Orbitly</span>
+            <span class="logo"><i class="ph-fill ph-lightning"></i> Voltix</span>
+            <span class="logo"><i class="ph-fill ph-diamonds-four"></i> Quanta</span>
+            <span class="logo"><i class="ph-fill ph-infinity"></i> Loopr</span>
+            <span class="logo"><i class="ph-fill ph-triangle"></i> Apexa</span>
+            <span class="logo"><i class="ph-fill ph-cube"></i> Cubiq</span>
+            <span class="logo"><i class="ph-fill ph-wave-sine"></i> Sonar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT -->
+    <section id="about" class="relative py-32 md:py-44">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-4" data-reveal>( About us )</p>
+        <h2 class="section-title max-w-4xl" data-reveal>A small, senior team obsessed with craft.</h2>
+
+        <div class="mt-16 grid lg:grid-cols-3 gap-6">
+          <div class="about-col" data-reveal>
+            <i class="ph ph-eye ico"></i>
+            <h3>Our vision</h3>
+            <p>A web that feels alive — where every brand can deliver cinematic, human-centered digital experiences.</p>
+          </div>
+          <div class="about-col" data-reveal>
+            <i class="ph ph-target ico"></i>
+            <h3>Our mission</h3>
+            <p>Partner closely with founders and teams to design, build and launch products that measurably move the needle.</p>
+          </div>
+          <div class="about-col" data-reveal>
+            <i class="ph ph-heart ico"></i>
+            <h3>Core values</h3>
+            <p>Craft over shortcuts. Honesty over hype. Speed with care. Curiosity always.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-12">
+          <div data-reveal><p class="stat"><span data-count="250">0</span>+</p><p class="stat-l">Projects shipped</p></div>
+          <div data-reveal><p class="stat"><span data-count="45">0</span>+</p><p class="stat-l">Specialists</p></div>
+          <div data-reveal><p class="stat"><span data-count="14">0</span></p><p class="stat-l">Countries served</p></div>
+          <div data-reveal><p class="stat"><span data-count="98">0</span>%</p><p class="stat-l">Client retention</p></div>
+        </div>
+
+        <!-- Team -->
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <div class="team-card" data-reveal><div class="avatar a1">SL</div><p class="n">Saladin</p><p class="r">CEO</p></div>
+          <div class="team-card" data-reveal><div class="avatar a2">RG</div><p class="n">Rangga</p><p class="r">Leader</p></div>
+          <div class="team-card" data-reveal><div class="avatar a3">HN</div><p class="n">Hanna</p><p class="r">UI/UX Designer</p></div>
+          <div class="team-card" data-reveal><div class="avatar a4">KM</div><p class="n">Kamila</p><p class="r">UI/UX Designer</p></div>
+          <div class="team-card" data-reveal><div class="avatar a5">EG</div><p class="n">Ega</p><p class="r">Programmer</p></div>
+          <div class="team-card" data-reveal><div class="avatar a6">AL</div><p class="n">Alfa</p><p class="r">Programmer</p></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- 9. WHY US -->
+    <section id="why" class="relative py-32 md:py-44">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-4" data-reveal>( Why Bravana )</p>
+        <h2 class="section-title max-w-3xl" data-reveal>Built different. Delivered faster.</h2>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6">
+          <div class="why-card" data-reveal>
+            <div class="why-ico"><i class="ph ph-lightning"></i></div>
+            <h3>Speed</h3>
+            <p>Agile sprints and battle-tested systems get you to launch in weeks, not quarters.</p>
+          </div>
+          <div class="why-card" data-reveal>
+            <div class="why-ico"><i class="ph ph-seal-check"></i></div>
+            <h3>Quality</h3>
+            <p>Senior-only talent, rigorous QA and pixel-level polish on every release.</p>
+          </div>
+          <div class="why-card" data-reveal>
+            <div class="why-ico"><i class="ph ph-atom"></i></div>
+            <h3>Futuristic approach</h3>
+            <p>Immersive motion, 3D and AI-assisted workflows that make your brand feel ahead of its time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. QUOTE -->
+    <section id="quote" class="relative py-40 md:py-56 overflow-hidden">
+      <div class="quote-glow" aria-hidden="true"></div>
+      <div class="relative max-w-5xl mx-auto px-5 md:px-8 text-center">
+        <i class="ph-fill ph-quotes text-5xl text-flare mb-8 block" data-reveal></i>
+        <blockquote class="split-words text-3xl md:text-6xl font-light leading-[1.15] tracking-tight">
+          Good design is invisible. Great design is unforgettable.
+        </blockquote>
+        <p class="mt-10 text-white/50 text-sm tracking-widest uppercase" data-reveal>— The Bravana Manifesto</p>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT -->
+    <section id="contact" class="relative py-32 md:py-44">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-16">
+        <div>
+          <p class="text-xs tracking-[0.3em] uppercase text-cyanx mb-4" data-reveal>( Get in touch )</p>
+          <h2 class="section-title" data-reveal>Let's build something <span class="text-grad">extraordinary.</span></h2>
+          <p class="mt-6 text-white/60 max-w-md" data-reveal>Tell us about your idea. We reply within one business day.</p>
+
+          <ul class="mt-12 space-y-6" data-reveal>
+            <li class="flex items-center gap-4"><span class="c-ico"><i class="ph ph-envelope-simple"></i></span><a href="mailto:hello@bravana.id" class="hover:text-cyanx transition" data-cursor="hover">hello@bravana.id</a></li>
+            <li class="flex items-center gap-4"><span class="c-ico"><i class="ph ph-phone"></i></span><a href="tel:+6221000000" class="hover:text-cyanx transition" data-cursor="hover">+62 21 0000 0000</a></li>
+            <li class="flex items-center gap-4"><span class="c-ico"><i class="ph ph-map-pin"></i></span><span>Jakarta, Indonesia</span></li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="space-y-8" novalidate data-reveal>
+          <div class="field"><input id="f-name" type="text" required placeholder=" " autocomplete="name" /><label for="f-name">Your name</label><span class="bar"></span></div>
+          <div class="field"><input id="f-email" type="email" required placeholder=" " autocomplete="email" /><label for="f-email">Email address</label><span class="bar"></span></div>
+          <div class="field"><textarea id="f-msg" rows="4" required placeholder=" "></textarea><label for="f-msg">Tell us about your project</label><span class="bar"></span></div>
+          <button type="submit" class="btn-grad w-full justify-center" data-magnetic data-cursor="hover">
+            <span id="submit-text">Send message</span> <i class="ph ph-paper-plane-tilt"></i>
+          </button>
+          <p id="form-status" class="text-sm text-cyanx h-5" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 pt-20 pb-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid md:grid-cols-4 gap-12">
+        <div class="md:col-span-2">
+          <a href="#hero" class="text-3xl font-medium" data-cursor="hover">bravana<span class="text-cyanx">.</span></a>
+          <p class="mt-4 text-white/50 max-w-sm font-light">Futuristic websites, UI/UX and digital products for brands that refuse to blend in.</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[0.3em] uppercase text-white/40 mb-5">Navigate</p>
+          <ul class="space-y-3 text-white/70">
+            <li><a href="#work" class="hover:text-cyanx transition">Work</a></li>
+            <li><a href="#help" class="hover:text-cyanx transition">Services</a></li>
+            <li><a href="#about" class="hover:text-cyanx transition">About</a></li>
+            <li><a href="#contact" class="hover:text-cyanx transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs tracking-[0.3em] uppercase text-white/40 mb-5">Social</p>
+          <div class="flex gap-3">
+            <a href="#" class="soc" aria-label="Instagram" data-magnetic><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="soc" aria-label="LinkedIn" data-magnetic><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" class="soc" aria-label="X / Twitter" data-magnetic><i class="ph ph-x-logo"></i></a>
+            <a href="#" class="soc" aria-label="Dribbble" data-magnetic><i class="ph ph-dribbble-logo"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-20 text-[clamp(4rem,19vw,17rem)] leading-none font-semibold tracking-tighter text-center footer-word select-none">bravana</p>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+        <p>© <span id="year">2026</span> Bravana. All rights reserved.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-white">Privacy</a><a href="#" class="hover:text-white">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
